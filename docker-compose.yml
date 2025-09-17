@@ -1,0 +1,29 @@
+version: '3.9'
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    restart: always
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "MeinSicheresPasswort123!"
+    volumes:
+      - sql_data:/var/opt/mssql
+
+  parkhausapp:
+    build:
+      context: ./ParkhausApp/ParkhausApp
+      dockerfile: Dockerfile
+    container_name: parkhausapp
+    depends_on:
+      - sqlserver
+    stdin_open: true
+    tty: true
+    environment:
+      DOTNET_ENVIRONMENT: Development
+
+volumes:
+  sql_data:

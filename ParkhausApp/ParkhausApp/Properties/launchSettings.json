@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ParkhausApp": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
